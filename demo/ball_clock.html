@@ -1,0 +1,154 @@
+<script>
+
+    var global_clock;
+
+    function init_clock( count) {
+        //Valid numbers of balls are in the range 27 to 127. Ball inputs outside of this range produce an error message. 
+        if (( count > 127 ) || (count < 27))
+            throw "Valid numbers of balls are in the range 27 to 127. Ball inputs outside of this range produce an error message.";
+        global_clock = {"Min" : [], "FiveMin" : [], "Hour" : [],  "Main" : []};
+        for (i = 1; i <= count; i++ ){
+            global_clock["Main"].push(i);
+        }
+
+    }
+
+
+    function advance_clock_one_minute(){
+        /*
+        Every minute, the least recently used ball is removed from the queue of balls at the bottom of
+the clock, elevated, then deposited on the minute indicator track, which is able to hold four
+balls.
+        */
+        global_clock["Min"].push(global_clock["Main"].shift())
+
+        
+        /*
+        When a fifth ball rolls on to the minute indicator track, its weight causes the track to tilt.
+The four balls already on the track run back down to join the queue of balls waiting at the
+bottom in reverse order of their original addition to the minutes track. The fifth ball, which
+caused the tilt, rolls down to the five-minute indicator track. 
+        */
+        if (5 <= (global_clock["Min"].length)){
+            global_clock["FiveMin"].push(global_clock["Min"].pop());
+            while ((global_clock["Min"].length)){
+                global_clock["Main"].push(global_clock["Min"].pop());
+            }
+        } 
+
+        /*
+        The
+twelfth ball carried over from the minutes causes the five-minute track to tilt, returning the
+eleven balls to the queue, again in reverse order of their addition. The twelfth ball rolls down
+to the hour indicator.
+        */
+        if (12 <= global_clock["FiveMin"].length) {
+            global_clock["Hour"].push(global_clock["FiveMin"].pop());
+            while (global_clock["FiveMin"].length){
+                global_clock["Main"].push(global_clock["FiveMin"].pop());
+            }
+        }
+        /*
+        The hour indicator also holds eleven balls, but has one extra fixed ball
+which is always present so that counting the balls in the hour indicator will yield an hour in the
+range one to twelve. The twelfth ball carried over from the five-minute indicator causes the
+hour indicator to tilt, returning the eleven free balls to the queue, in reverse order, before the
+twelfth ball itself also returns to the queue.
+        */
+        if (12 <= (global_clock["Hour"].length)) {
+            var twelfth_ball = global_clock["Hour"].pop();
+            while ((global_clock["Hour"].length)){
+                global_clock["Main"].push(global_clock["Hour"].pop());
+            }
+            global_clock["Main"].push(twelfth_ball);
+        }
+    } 
+
+
+    function advance_clock_multiple_minutes(count){
+        for (i = 0; i <count; i++) {
+            advance_clock_one_minute();
+        }
+    }
+
+    function is_initial_state() {
+        if ( global_clock["Min"].length ||  global_clock["FiveMin"].length || global_clock["Hour"].length) 
+            return false;
+        for (i = 0; i < global_clock["Main"].length - 1; i++)
+            if (global_clock["Main"][i] > global_clock["Main"][i + 1])
+                return false;
+        return true;
+    }
+
+    function get_clock_string() {
+        return JSON.stringify(global_clock)
+    }
+
+    function find_cycle_days(count) {
+        minutes = 0;
+        init_clock(count)
+        do {
+            advance_clock_one_minute();
+            minutes++;
+        } while (!is_initial_state())
+        return Math.ceil(minutes / (60 * 24));
+    }
+
+    function display_cycle_days(count) {
+        start_time = Date.now();
+        cycle_days = find_cycle_days(count);
+        milliseconds = Date.now() - start_time;
+        console.log("An input of 30 yields the following output:\n" + 
+        count + " balls cycle after " + cycle_days + " days.\n" +
+        "Completed in " + milliseconds + " milliseconds (" + (milliseconds/1000).toFixed(3) + " seconds)");
+
+    }
+
+    function display_clock_state(count, minutes) {
+        init_clock(count);
+        advance_clock_multiple_minutes(minutes);
+        console.log(get_clock_string());
+    }
+
+
+    //test cases from A.C.
+
+    /*
+    An input of 30 yields the following output:
+30 balls cycle after 15 days.
+Completed in x milliseconds (y.yyy seconds)
+An input of 45 yields the following output:
+45 balls cycle after 378 days.
+Completed in x milliseconds (y.yyy seconds)
+    */
+    function test_cycle_days() {
+
+        cycle_days = find_cycle_days(45);
+        if (378 != cycle_days)
+            console.error("find_cycle_days(45) != 378, it is " + cycle_days);
+        cycle_days = find_cycle_days(30);
+        if (15 != cycle_days)
+            console.error("find_cycle_days(30) != 15, it is " + cycle_days);
+        
+    }
+
+    /*
+    An input of 30 325 yields the following output:
+{"Min":[],"FiveMin":[22,13,25,3,7],"Hour":[6,12,17,4,15],"Main"
+ [11,5,26,18,2,30,19,8,24,10,29,20,16,21,28,1,23,14,27,9]}
+    */
+
+    function test_clock_state() {
+        init_clock(30); 
+        advance_clock_multiple_minutes(325); 
+        result = get_clock_string();
+        const target = '{"Min":[],"FiveMin":[22,13,25,3,7],"Hour":[6,12,17,4,15],"Main":[11,5,26,18,2,30,19,8,24,10,29,20,16,21,28,1,23,14,27,9]}';
+        if (target != result)
+            console.error("result : " + result + " != target : " + target );
+    }
+
+    test_cycle_days()
+    test_clock_state()
+
+</script>
+In console functions may be called with "display_cycle_days(30)" and "display_clock_state(30, 325)"
