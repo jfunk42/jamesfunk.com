@@ -1,45 +1,35 @@
 # jamesfunk.com
 
-Static GitHub Pages site for the Math Quiz App landing page and Science Brief podcast quizzes.
+Static GitHub Pages portfolio for James Funk's GitHub projects, with a Math Quiz App feedback
+form and existing Science Brief and Red Planet Expedition routes.
 
-## Included site features
+## Local preview
 
-- App overview and Google Play link
-- Browser-side GitHub issue form that opens pre-filled issues for `jfunk42/multiplication-practice`
-- Reusable form pattern for adding more app issue forms later
-- JSON-backed multiple-choice Science Brief quizzes at `/podcast-quizzes/`
-- Latest-quiz default view, hash-addressable quiz titles, recent links, and catalog search
-- Podcast landing page and directory-compatible RSS feed at `/podcasts/science-brief/`
-- Red Planet Expedition science game at `/science_adventure/`
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open
+`http://127.0.0.1:8000/`. Edit the featured project cards in `index.html`; this is a curated
+selection of recent projects, not a GitHub repository feed. Group related repositories under
+one project card. Leave out forks, older standalone utilities, and this portfolio's own
+repository. The feedback form opens a pre-filled issue for
+`jfunk42/multiplication-practice` without submitting it.
 
 ## Podcast quizzes
 
-Quiz data is stored in `podcast-quizzes/data/quizzes.json`. Each quiz includes its `title`,
-`publishedAt` date, description, tags, and questions. Every question has exactly one correct
-choice. Choices include an explanation; the correct choice also includes a source label and HTTPS
-URL displayed after it is selected.
-
-The newest quiz opens by default. A specific older quiz can be linked with an encoded title hash,
-for example:
-
-`/podcast-quizzes/#The%20Moon's%20New%20Scar`
+The live quiz catalog is maintained in `jfunk42/jfunk42.com`. The old `/podcast-quizzes/` route
+forwards users to `https://jfunk42.com/podcast-quizzes/`, preserving the query string and
+encoded quiz title hash so existing episode links still work.
 
 ## Podcast feed
 
 The public feed for the Science Brief show is
 `https://jamesfunk.com/podcasts/science-brief/rss.xml`. Episode audio is intentionally hosted
 outside this repository in Cloudflare R2 at
-`https://pub-a5157700a8ce49f8bdadd76b57425ba7.r2.dev/jfunk42-science-brief/episodes/`.
+`https://podcast.jfunk42.com/jfunk42-science-brief/episodes/`.
 
 Before publishing an episode, upload its MP3 with the exact filename referenced by its
 `<enclosure>` URL, ensure the public URL returns `audio/mpeg`, then add the item to `rss.xml`.
 Keep the item GUID and enclosure URL immutable after publication. The show artwork at
 `podcasts/science-brief/cover.png` must remain square and meet podcast-directory artwork
 requirements.
-
-Quiz records may include an optional `spotifyUrl` with a canonical
-`https://open.spotify.com/episode/...` URL. When present, the corresponding quiz displays a
-direct Spotify episode link.
 
 ## Publish
 

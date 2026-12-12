@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "@playwright/mcp@0.0.87",
+        "--browser",
+        "chrome",
+        "--headless",
+        "--isolated"
+      ]
+    }
+  }
+}

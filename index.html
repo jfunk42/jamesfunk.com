@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>James Funk | Math Quiz App</title>
+  <title>James Funk | Software Engineering Portfolio</title>
   <meta
     name="description"
-    content="A GitHub Pages landing page describing the Math Quiz App multiplication practice project."
+    content="Software projects by James Funk: three live storefronts, a Java inventory API on Cloudflare, mobile apps, and a Python podcast pipeline."
   >
   <link
     rel="alternate"
@@ -18,70 +18,108 @@
 </head>
 <body>
   <main class="page">
-    <section class="hero">
-      <p class="eyebrow">JamesFunk.com</p>
-      <h1>Math Quiz App</h1>
+    <section class="hero portfolio-hero">
+      <p class="eyebrow">Software engineering portfolio</p>
+      <h1>James Funk</h1>
       <p class="lead">
-        Math Quiz App is a multiplication practice app for students, parents, and teachers.
-        It supports custom number ranges, flexible quiz lengths, instant feedback with up to
-        three attempts per question, and locally stored history so progress is easy to review
-        over time.
+        I build full-stack applications, from storefronts in Remix, Nuxt, and Next.js
+        to a Java inventory API running on Cloudflare.
       </p>
-      <p class="hero-actions">
-        <a
-          class="button-link"
-          href="https://play.google.com/store/apps/details?id=com.jfunk42.mathquiz"
-          target="_blank"
-          rel="noreferrer"
-        >Get it on Google Play</a>
-        <a class="button-link secondary-button" href="podcast-quizzes/">Take a Science Brief quiz</a>
-        <a class="button-link secondary-button" href="podcasts/science-brief/">Listen to Science Brief</a>
-        <a class="button-link secondary-button" href="science_adventure/">Play Science Adventure</a>
+      <p class="hero-actions portfolio-actions">
+        <a class="button-link" href="#featured-project">Explore the featured project</a>
+        <a class="button-link secondary-button" href="https://github.com/jfunk42">GitHub profile</a>
       </p>
     </section>
 
-    <section class="card-grid" aria-label="Highlights">
-      <article class="card">
-        <h2>Focused practice</h2>
+    <section class="card featured-project" id="featured-project" aria-labelledby="featured-heading">
+      <div>
+        <p class="eyebrow">Featured project / Full-stack commerce</p>
+        <h2 id="featured-heading">Bridal Storefronts &amp; Inventory API</h2>
         <p>
-          Set minimum and maximum values for each factor to target specific times tables or
-          gradually increase the difficulty.
+          Three server-rendered storefronts share one live inventory backend.
+          Compare the customer experience across Remix, Nuxt, and Next.js, then trace
+          how the Java API handles stock, purchasing, receiving, and transfers.
         </p>
-      </article>
-
-      <article class="card">
-        <h2>Flexible sessions</h2>
-        <p>
-          Run short refreshers or longer drills, with immediate feedback and a scratch pad that
-          appears after the first missed attempt.
-        </p>
-      </article>
-
-      <article class="card">
-        <h2>Clear progress tracking</h2>
-        <p>
-          Review score history, timing, best results, and question-by-question performance
-          without needing an internet connection.
-        </p>
-      </article>
+        <div class="portfolio-actions" role="group" aria-label="Live storefront demos">
+          <a class="button-link" href="https://demo.jfunk42.com/bridal/remix/">Try Remix</a>
+          <a class="button-link" href="https://demo.jfunk42.com/bridal/nuxt/">Try Nuxt</a>
+          <a class="button-link" href="https://demo.jfunk42.com/bridal/next/">Try Next.js</a>
+        </div>
+        <div class="portfolio-actions feature-source-links" role="group" aria-label="Featured project source code">
+          <a class="text-link" href="https://github.com/jfunk42/bridal-demo">Storefront source</a>
+          <a class="text-link" href="https://github.com/jfunk42/inventory-api">API source</a>
+        </div>
+      </div>
+      <div class="feature-architecture">
+        <h3>How it fits together</h3>
+        <dl>
+          <dt>Storefronts</dt>
+          <dd>Remix, Nuxt, and Next.js</dd>
+          <dt>Backend</dt>
+          <dd>Java on Cloudflare Containers</dd>
+          <dt>Data</dt>
+          <dd>Cloudflare D1; SQL triggers make receiving and transfers atomic.</dd>
+        </dl>
+      </div>
     </section>
 
-    <section class="details">
-      <h2>Key features</h2>
-      <ul>
-        <li>Custom multiplication ranges for targeted practice</li>
-        <li>Quiz lengths from quick drills to longer review sessions</li>
-        <li>Three-attempt answer flow with instant feedback</li>
-        <li>Local performance history and statistics</li>
-        <li>Ad-free experience built around learning</li>
-      </ul>
+    <section class="projects" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">More projects</h2>
+      <div class="card-grid">
+        <article class="card project-card">
+          <p class="eyebrow">Mobile app / React Native</p>
+          <h3>Math Quiz App</h3>
+          <p>A React Native Android app for customizable multiplication drills, with instant feedback and progress tracking that works offline.</p>
+          <div class="project-links" aria-label="Math Quiz App links" role="group">
+            <a class="text-link" href="https://play.google.com/store/apps/details?id=com.jfunk42.mathquiz">Google Play</a>
+            <a class="text-link" href="https://github.com/jfunk42/multiplication-practice">Source code</a>
+            <a class="text-link" href="#math-quiz-feedback">Send feedback</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <p class="eyebrow">Podcast / Python</p>
+          <h3>jFunk42 Science Brief</h3>
+          <p>A Python pipeline turns science news into transcripts and audio. The companion site publishes episodes and source-backed quizzes.</p>
+          <div class="project-links" aria-label="Science Brief links" role="group">
+            <a class="text-link" href="https://jfunk42.com/">Podcast website</a>
+            <a class="text-link" href="https://jfunk42.com/podcast-quizzes/">Episode quizzes</a>
+            <a class="text-link" href="podcasts/science-brief/">RSS and subscriptions</a>
+            <a class="text-link" href="https://github.com/jfunk42/science-briefing-podcast">Production code</a>
+            <a class="text-link" href="https://github.com/jfunk42/jfunk42.com">Website code</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <p class="eyebrow">Browser game</p>
+          <h3>Red Planet Expedition</h3>
+          <p>A browser-based Mars exploration game. Play the current release or inspect a historical build on GitHub.</p>
+          <div class="project-links" aria-label="Red Planet Expedition links" role="group">
+            <a class="text-link" href="science_adventure/">Play the game</a>
+            <a class="text-link" href="https://github.com/jfunk42/games.jfunk42.com">GitHub archive</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <p class="eyebrow">Website / GitHub Pages</p>
+          <h3>Brass Plates</h3>
+          <p>A daily scripture reading companion that pairs Book of Mormon passages with Come, Follow Me readings and lets readers bookmark any date.</p>
+          <div class="project-links" aria-label="Brass Plates links" role="group">
+            <a class="text-link" href="https://brassplates.com/">Live website</a>
+            <a class="text-link" href="https://github.com/jfunk42/brassplates.com">Source code</a>
+          </div>
+          <p class="portfolio-more">
+            <a class="text-link" href="https://github.com/jfunk42?tab=repositories">Browse all GitHub repositories</a>
+          </p>
+        </article>
+      </div>
     </section>
 
-    <section class="details support-section">
-      <h2>Send feedback or report an issue</h2>
+    <section class="details" id="math-quiz-feedback">
+      <h2>Math Quiz App feedback</h2>
       <p class="section-copy">
         This form opens a pre-filled GitHub issue for the app repository so you can review it
-        and submit it there. More app forms can be added using the same layout.
+        and submit it there.
       </p>
 
       <article class="support-card">
