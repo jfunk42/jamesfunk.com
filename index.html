@@ -6,7 +6,7 @@
   <title>James Funk | Software Engineering Portfolio</title>
   <meta
     name="description"
-    content="Software projects by James Funk: three live storefronts, a Java inventory API on Cloudflare, mobile apps, and a Python podcast pipeline."
+    content="James Funk's software portfolio and jFunk42 Science Brief podcast. Explore science episodes and quizzes, live storefronts, and a Java inventory API on Cloudflare."
   >
   <link
     rel="alternate"
@@ -14,6 +14,7 @@
     title="jFunk42 Science Brief"
     href="https://jamesfunk.com/podcasts/science-brief/rss.xml"
   >
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,12 +24,37 @@
       <h1>James Funk</h1>
       <p class="lead">
         I build full-stack applications, from storefronts in Remix, Nuxt, and Next.js
-        to a Java inventory API running on Cloudflare.
+        to a Java inventory API running on Cloudflare. I also produce jFunk42 Science Brief.
       </p>
       <p class="hero-actions portfolio-actions">
-        <a class="button-link" href="#featured-project">Explore the featured project</a>
+        <a class="button-link" href="#science-brief">Discover Science Brief</a>
+        <a class="button-link secondary-button" href="#featured-project">Explore software projects</a>
         <a class="button-link secondary-button" href="https://github.com/jfunk42">GitHub profile</a>
       </p>
+    </section>
+
+    <section class="card featured-project podcast-feature" id="science-brief" aria-labelledby="science-brief-heading">
+      <img src="podcasts/science-brief/portfolio-cover.webp" width="320" height="320" alt="">
+      <div>
+        <p class="eyebrow">Featured podcast</p>
+        <h2 id="science-brief-heading">jFunk42 Science Brief</h2>
+        <p>
+          Short, source-backed briefings on new discoveries in science, space, health, and
+          technology. Listen to the episodes, read the transcripts, or test what you learned
+          with a quiz.
+        </p>
+        <div class="portfolio-actions" role="group" aria-label="Science Brief listening and quizzes">
+          <a class="button-link" href="https://jfunk42.com/">Listen to Science Brief</a>
+          <a class="text-link" href="https://jfunk42.com/podcasts/science-brief/rss.xml">Subscribe via RSS</a>
+          <a class="text-link" href="https://jfunk42.com/podcast-quizzes/">Take an episode quiz</a>
+        </div>
+        <p class="podcast-production">
+          A Python pipeline produces the transcripts and audio.
+          <a class="text-link" href="https://github.com/jfunk42/science-briefing-podcast">Production code</a>
+          <span aria-hidden="true"> / </span>
+          <a class="text-link" href="https://github.com/jfunk42/jfunk42.com">Website code</a>
+        </p>
+      </div>
     </section>
 
     <section class="card featured-project" id="featured-project" aria-labelledby="featured-heading">
@@ -78,19 +104,6 @@
         </article>
 
         <article class="card project-card">
-          <p class="eyebrow">Podcast / Python</p>
-          <h3>jFunk42 Science Brief</h3>
-          <p>A Python pipeline turns science news into transcripts and audio. The companion site publishes episodes and source-backed quizzes.</p>
-          <div class="project-links" aria-label="Science Brief links" role="group">
-            <a class="text-link" href="https://jfunk42.com/">Podcast website</a>
-            <a class="text-link" href="https://jfunk42.com/podcast-quizzes/">Episode quizzes</a>
-            <a class="text-link" href="podcasts/science-brief/">RSS and subscriptions</a>
-            <a class="text-link" href="https://github.com/jfunk42/science-briefing-podcast">Production code</a>
-            <a class="text-link" href="https://github.com/jfunk42/jfunk42.com">Website code</a>
-          </div>
-        </article>
-
-        <article class="card project-card">
           <p class="eyebrow">Browser game</p>
           <h3>Red Planet Expedition</h3>
           <p>A browser-based Mars exploration game. Play the current release or inspect a historical build on GitHub.</p>
@@ -108,11 +121,11 @@
             <a class="text-link" href="https://brassplates.com/">Live website</a>
             <a class="text-link" href="https://github.com/jfunk42/brassplates.com">Source code</a>
           </div>
-          <p class="portfolio-more">
-            <a class="text-link" href="https://github.com/jfunk42?tab=repositories">Browse all GitHub repositories</a>
-          </p>
         </article>
       </div>
+      <p class="portfolio-more">
+        <a class="text-link" href="https://github.com/jfunk42?tab=repositories">Browse all GitHub repositories</a>
+      </p>
     </section>
 
     <section class="details" id="math-quiz-feedback">
