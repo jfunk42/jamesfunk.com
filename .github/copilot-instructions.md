@@ -4,7 +4,7 @@
 
 - From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/`. GitHub Pages publishes the files as-is; there is no repository build, automated test suite, or linter.
 - The workspace Playwright MCP server in `.github/mcp.json` requires Node.js 20+ and Google Chrome. Use it with the local preview for browser checks; it runs headless with an isolated browser profile.
-- To check just the feedback form, submit a sample report from `/#math-quiz-feedback` and confirm GitHub opens `jfunk42/multiplication-practice/issues/new` with the expected title and body. Do not submit the issue on GitHub.
+- To check just the feedback form, submit a sample report from `/math-quiz-feedback/` and confirm GitHub opens `jfunk42/multiplication-practice/issues/new` with the expected title and body. Do not submit the issue on GitHub.
 - To check just the legacy quiz redirect, open `/podcast-quizzes/?preview=1#The%20Moon%27s%20New%20Scar` on the local server and confirm the same query and hash reach `https://jfunk42.com/podcast-quizzes/`. For JavaScript syntax alone, run `node --check script.js`.
 
 ## Architecture and conventions

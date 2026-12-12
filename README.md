@@ -9,7 +9,7 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and 
 `http://127.0.0.1:8000/`. Edit the featured project cards in `index.html`; this is a curated
 selection of recent projects, not a GitHub repository feed. Group related repositories under
 one project card. Leave out forks, older standalone utilities, and this portfolio's own
-repository. The feedback form opens a pre-filled issue for
+repository. The form at `/math-quiz-feedback/` opens a pre-filled issue for
 `jfunk42/multiplication-practice` without submitting it.
 
 ## Podcast quizzes
